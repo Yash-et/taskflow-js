@@ -8,6 +8,11 @@
     --text: #25263a;
     --muted: #85879b;
     --border: #ececf2;
+    --input-background: #ffffff;
+    --input-text: #25263a;
+    --hover-surface: #f0eef5;
+    --empty-text: #1f2937;
+    --empty-muted: #6b7280;
 }
 
 /* Dark theme */
@@ -21,6 +26,11 @@
     --text: #f0f1f7;
     --muted: #a4a8b8;
     --border: #363b4b;
+    --input-background: #292e3d;
+    --input-text: #f0f1f7;
+    --hover-surface: #34394a;
+    --empty-text: #f0f1f7;
+    --empty-muted: #a4a8b8;
 }
 
 * {
@@ -515,6 +525,8 @@ button, input, select {
         flex: 1;
     }
 }
+
+
 /* Add Task Form */
 
 .add-task-form {
@@ -524,8 +536,8 @@ button, input, select {
     gap: 16px;
     padding: 20px;
     margin-bottom: 20px;
-    background: #ffffff;
-    border: 1px solid #e8e5f0;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 12px;
 }
 
@@ -544,23 +556,25 @@ button, input, select {
 .form-group label {
     font-size: 13px;
     font-weight: 600;
-    color: #444054;
+    color: var(--text);
 }
 
 .form-group input,
 .form-group select {
     width: 100%;
     padding: 11px 12px;
-    border: 1px solid #dedbe7;
+    border: 1px solid var(--border);
     border-radius: 8px;
     font: inherit;
     font-size: 14px;
     outline: none;
+    background: var(--input-background);
+    color: var(--input-text);
 }
 
 .form-group input:focus,
 .form-group select:focus {
-    border-color: #7655d9;
+    border-color: var(--primary);
     box-shadow: 0 0 0 3px rgba(118, 85, 217, 0.12);
 }
 
@@ -590,12 +604,12 @@ button, input, select {
 }
 
 .cancel-task-btn {
-    color: #555064;
-    background: #f0eef5;
+    color: var(--text);
+    background: var(--hover-surface);
 }
 
 .cancel-task-btn:hover {
-    background: #e5e2ed;
+    filter: brightness(0.95);
 }
 
 .task-item .task-details {
@@ -641,7 +655,7 @@ button, input, select {
 
 .task-item.completed .task-details h3 {
     text-decoration: line-through;
-    color: #9993a6;
+    color: var(--muted);
 }
 
 .task-item.completed {
@@ -682,18 +696,19 @@ button, input, select {
     width: 100%;
     padding: 40px 20px;
     text-align: center;
-    border: 1px dashed #d1d5db;
+    border: 1px dashed var(--border);
     border-radius: 12px;
     margin-top: 16px;
+    background: var(--surface);
 }
 
 .empty-state h3 {
     margin-bottom: 8px;
-    color: #1f2937;
+    color: var(--empty-text);
 }
 
 .empty-state p {
-    color: #6b7280;
+    color: var(--empty-muted);
     margin-bottom: 18px;
     line-height: 1.5;
 }
@@ -712,7 +727,6 @@ button, input, select {
 .empty-state-btn:hover {
     background: #4338ca;
 }
-
 
 /* =================================
    M6 - UI Polish and Accessibility
@@ -940,4 +954,50 @@ a:focus-visible {
         padding: 8px 6px;
         font-size: 11px;
     }
+}
+
+/* Dark mode - Task cards */
+
+:root[data-theme="dark"] .task-item {
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+:root[data-theme="dark"] .task-item .task-details h3 {
+    color: var(--text);
+}
+
+:root[data-theme="dark"] .task-item .task-details p {
+    color: var(--muted);
+}
+
+:root[data-theme="dark"] .task-date {
+    color: var(--muted);
+}
+
+/* Completed task readability */
+:root[data-theme="dark"] .task-item.completed {
+    opacity: 0.85;
+}
+
+:root[data-theme="dark"] .task-item.completed .task-details h3 {
+    color: var(--muted);
+}
+
+/* Dark mode - Search and filter controls */
+
+:root[data-theme="dark"] .search-input,
+:root[data-theme="dark"] .filter-select {
+    background: var(--input-background);
+    color: var(--input-text);
+    border-color: var(--border);
+}
+
+:root[data-theme="dark"] .search-input::placeholder {
+    color: var(--muted);
+}
+
+:root[data-theme="dark"] .filter-select option {
+    background: var(--surface);
+    color: var(--text);
 }
