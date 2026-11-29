@@ -102,7 +102,7 @@ button, input, select {
 
 .nav-link {
     text-decoration: none;
-    color: #696b80;
+    color: var(--muted);
     padding: 13px 14px;
     border-radius: 9px;
     display: flex;
@@ -1000,4 +1000,20 @@ a:focus-visible {
 :root[data-theme="dark"] .filter-select option {
     background: var(--surface);
     color: var(--text);
+}
+
+/* Theme-aware profile and dashboard refinements */
+
+.topbar h1,
+.stat-card h3 {
+    color: var(--text);
+}
+
+.profile {
+    color: var(--text);
+}
+
+.avatar {
+    background: var(--primary-light);
+    color: var(--primary);
 }
