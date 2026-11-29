@@ -10,6 +10,19 @@
     --border: #ececf2;
 }
 
+/* Dark theme */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --primary: #a79cff;
+    --primary-light: #302b50;
+    --background: #151821;
+    --surface: #202431;
+    --text: #f0f1f7;
+    --muted: #a4a8b8;
+    --border: #363b4b;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -878,5 +891,53 @@ a:focus-visible {
 
     .task-item {
         gap: 9px;
+    }
+}
+
+/* M1 - Theme selector */
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.theme-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.theme-control label {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.theme-control select {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+}
+
+@media (max-width: 650px) {
+    .topbar-actions {
+        gap: 8px;
+    }
+
+    .theme-control {
+        gap: 4px;
+    }
+
+    .theme-control label {
+        display: none;
+    }
+
+    .theme-control select {
+        padding: 8px 6px;
+        font-size: 11px;
     }
 }

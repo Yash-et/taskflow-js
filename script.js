@@ -10,27 +10,86 @@ const searchInput = document.querySelector(".search-input");
 const priorityFilter = document.querySelector(".filter-select");
 const navigationLinks = document.querySelectorAll(".nav-link");
 
-// Random application background
-function setRandomBackground() {
-    const backgrounds = [
-        "#E8EAFE",
-        "#DDF5F0",
-        "#FFF0DC",
-        "#FCE4EC",
-        "#E0F2FE",
-        "#F0E6FF",
-        "#E6F4EA",
-        "#FFF3E0"
-    ];
+// TaskFlow v2.0 - Theme engine
 
-    const randomIndex = Math.floor(
-        Math.random() * backgrounds.length
+const TASKFLOW_THEME_KEY = "taskflow_theme";
+const taskflowThemeSelect = document.querySelector("#theme-select");
+const TASKFLOW_BACKGROUND_KEY = "taskflow_background";
+
+function setRandomBackground(theme) {
+    const palettes = {
+        light: [
+            "#E8EAFE", "#DDF5F0", "#FFF0DC", "#FCE4EC",
+            "#E0F2FE", "#F0E6FF", "#E6F4EA", "#FFF3E0"
+        ],
+        dark: [
+            "#20243B", "#1C3030", "#332A28", "#33232D",
+            "#1D2C3D", "#2C2440", "#203329", "#383024"
+        ]
+    };
+
+    let savedBackground = localStorage.getItem(
+        TASKFLOW_BACKGROUND_KEY
     );
+
+    const backgrounds = palettes[theme];
+
+    // Reuse the saved background if it belongs to the current palette.
+    if (!backgrounds.includes(savedBackground)) {
+        savedBackground = backgrounds[
+            Math.floor(Math.random() * backgrounds.length)
+        ];
+
+        localStorage.setItem(
+            TASKFLOW_BACKGROUND_KEY,
+            savedBackground
+        );
+    }
 
     document.documentElement.style.setProperty(
         "--app-background",
-        backgrounds[randomIndex]
+        savedBackground
     );
+}
+
+
+function applyTaskflowTheme(preference) {
+    const systemPrefersDark = window.matchMedia(
+        "(prefers-color-scheme: dark)"
+    ).matches;
+
+    const effectiveTheme = preference === "system"
+        ? (systemPrefersDark ? "dark" : "light")
+        : preference;
+
+    document.documentElement.dataset.theme = effectiveTheme;
+
+    setRandomBackground(effectiveTheme);
+}
+
+function initializeTaskflowTheme() {
+    let savedTheme = localStorage.getItem(TASKFLOW_THEME_KEY);
+
+    if (!["light", "dark", "system"].includes(savedTheme)) {
+        savedTheme = "light";
+    }
+
+    taskflowThemeSelect.value = savedTheme;
+    applyTaskflowTheme(savedTheme);
+
+    taskflowThemeSelect.addEventListener("change", () => {
+        const selectedTheme = taskflowThemeSelect.value;
+
+        localStorage.setItem(TASKFLOW_THEME_KEY, selectedTheme);
+        applyTaskflowTheme(selectedTheme);
+    });
+
+    window.matchMedia("(prefers-color-scheme: dark)")
+        .addEventListener("change", () => {
+            if (taskflowThemeSelect.value === "system") {
+                applyTaskflowTheme("system");
+            }
+        });
 }
 // 1. Initialize the task data model
 
@@ -474,6 +533,7 @@ navigationLinks.forEach((link) => {
 // 12. Initialize TaskFlow
 
 // All original HTML tasks are now rendered from JavaScript.
-setRandomBackground();
+//setRandomBackground();
+initializeTaskflowTheme();
 renderTasks();
 console.log("TaskFlow is ready!");
