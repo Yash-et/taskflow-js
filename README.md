@@ -37,7 +37,7 @@ No additional dependencies or build tools are required.
 
 ## Project Status
 
-**Version 1.0 – Working Prototype Complete**
+**Version 1.0 - Working Prototype Complete**
 
 The initial TaskFlow prototype is complete, with core task management functionality, persistence, responsive design, and UI refinements implemented.
 
@@ -83,6 +83,7 @@ The initial TaskFlow prototype is complete, with core task management functional
 
 ## Updates
 Work was on hold will be resumed shortly.
+[Dec @1 => Work in progress. Busy in myself.]
 
 ## License
 
