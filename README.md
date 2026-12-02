@@ -81,6 +81,8 @@ The initial TaskFlow prototype is complete, with core task management functional
 <img width="1920" height="1080" alt="Screenshot (6989)" src="https://github.com/user-attachments/assets/4fa23078-6a85-4a4d-b6e0-4672b0b2ea93" />
 <h3 align="center">2</h3>
 
+<img width="1920" height="1080" alt="Screenshot (7204)" src="https://github.com/user-attachments/assets/768eec7b-2e4a-470e-a93e-de9786c967c5" />
+<h3 align="center">TaskFlow 2.0 - Dark theme</h3>
 ## Updates
 Work was on hold will be resumed shortly.
 [Dec @1 => Work in progress. Busy in myself.]
